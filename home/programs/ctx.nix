@@ -2,6 +2,15 @@
 let
   yaml = pkgs.formats.yaml { };
   contexts = {
+    root = {
+      name = "root";
+      description = "Root";
+      environment = "root";
+      aws = {
+        profile = "root";
+        region = "eu-west-1";
+      };
+    };
     dev = {
       name = "dev";
       description = "Dev";
