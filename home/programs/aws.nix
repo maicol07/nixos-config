@@ -20,7 +20,7 @@ in lib.mkIf isWsl {
   # Also deployed to %USERPROFILE%\.aws\config by windows/default.nix
   home.file.".aws/config".text = lib.generators.toINI { } ({
     "sso-session trust" = {
-      sso_start_url = "https://d-936783b4be.awsapps.com/start";
+      sso_start_url = "https://commpla.awsapps.com/start";
       sso_region = "eu-west-1";
       sso_registration_scopes = "sso:account:access";
     };
