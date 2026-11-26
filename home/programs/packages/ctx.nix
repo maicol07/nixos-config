@@ -2,13 +2,13 @@
 
 pkgs.buildGoModule {
   pname = "ctx";
-  version = "0.1.16";
+  version = "0.1.20";
 
   src = pkgs.fetchFromGitHub {
     owner = "vlebo";
     repo = "ctx";
-    rev = "a7cd9a2a4b5a5ac2a80243784d17751dfeddec37";
-    hash = "sha256-IRRguXDG18N5k7GnALax4Srar9/x+HZgqH+sBFc4g2w=";
+    rev = "8f962bd7b1e0e9be624d5f32896660a275b7fb63";
+    hash = "sha256-9nhWierCN178XXvFfLcoFGdD7d6cmJz0eCdX5C8BKoY=";
   };
 
   vendorHash = "sha256-BPiT+UL74j31g5ftjVpJt0P4lTfdlPViTloKKjMZvcM=";
