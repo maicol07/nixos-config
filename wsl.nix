@@ -8,7 +8,9 @@
 }: {
   imports = [ ./modules/wsl-windows-hello.nix ./modules/wsl-windows-dotfiles.nix ];
 
-  environment.systemPackages = [ self.packages.${pkgs.stdenv.hostPlatform.system}.sys ];
+  # docker/kubectl CLIs of our own: Docker Desktop injects them only while it runs,
+  # and Kiri's WSL integration provides just the socket and the `kiri` context.
+  environment.systemPackages = [ self.packages.${pkgs.stdenv.hostPlatform.system}.sys pkgs.docker-client pkgs.kubectl ];
 
   wsl = {
     enable = true;
