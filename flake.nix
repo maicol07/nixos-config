@@ -55,6 +55,37 @@
                 else
                   oldAttrs.cmakeFlags or [];
             });
+
+            # Temporary overlay for NixOS/nixpkgs#593085 (mycli 2.20.0 -> 2.32.0)
+            mycli = let
+              pymysql_1_2_4 = prev.python3Packages.pymysql.overridePythonAttrs (_: rec {
+                version = "1.2.4";
+                src = prev.python3Packages.fetchPypi {
+                  pname = "pymysql";
+                  inherit version;
+                  hash = "sha256-SRVYFluOEfNkTF+c+zDMnJER/9VOU9OqkbmgogviKU8=";
+                };
+              });
+            in
+              prev.mycli.overridePythonAttrs (oldAttrs: rec {
+                version = "2.32.0";
+                src = prev.fetchFromGitHub {
+                  owner = "dbcli";
+                  repo = "mycli";
+                  tag = "v${version}";
+                  hash = "sha256-3Di1YoLR2x87Fjswi2h4trewYgi2gCsSx5fdu1eThYc=";
+                };
+                dependencies =
+                  (map (dep: if dep.pname or null == "pymysql" then pymysql_1_2_4 else dep) oldAttrs.dependencies)
+                  ++ (with prev.python3Packages; [
+                    altair
+                    polars
+                  ]);
+                disabledTestPaths = [];
+                pytestFlags = [
+                  "--deselect=mycli_test/pytests/test_bash_completion.py::test_bash_completion_matches_mycli_completion_behavior"
+                ];
+              });
           })
         ];
       });
