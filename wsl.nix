@@ -59,7 +59,12 @@
   ];
   
   programs.nix-ld.enable = true;
-  environment.variables.NIX_LD_LIBRARY_PATH = lib.mkForce "/run/current-system/sw/share/nix-ld/lib:/usr/lib/wsl/lib";
+  environment.variables = {
+    NIX_LD_LIBRARY_PATH = lib.mkForce "/run/current-system/sw/share/nix-ld/lib:/usr/lib/wsl/lib";
+    # Needed by external prebuilt binaries (e.g. JetBrains ACP's agy_acp_server.par) whose
+    # bundled OpenSSL looks for a hardcoded cert path absent on NixOS.
+    SSL_CERT_FILE = "/etc/ssl/certs/ca-certificates.crt";
+  };
 
   # Raise inotify limits for large trees (e.g. Syncthing on ~/Projects).
   boot.kernel.sysctl = {
