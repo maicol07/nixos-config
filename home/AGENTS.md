@@ -118,8 +118,9 @@
 - **Commit Format**:
   - Follow Conventional Commits format with a raw **Unicode Gitmoji** immediately after the colon in the subject (e.g., `feat: ✨ add user authentication`, never shortcodes like `:sparkles:`).
 - **AI Attribution**:
-  - Add `Co-authored-by: <model> <email>` when the AI generated or substantially implemented the committed code.
+  - Add `Co-authored-by: <model> <vendor-noreply-email>` when the AI generated or substantially implemented the committed code (e.g., `Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>`, `Co-authored-by: Gemini 4 Neon <noreply@google.com>`).
   - Add `Assisted-by: <model>` when the AI only assisted with planning, review, debugging, or minor changes.
+  - Always use the **exact underlying LLM model name**, never the agent, IDE, or harness name (e.g., `Antigravity`, `Claude Code`, `Cursor`, `GitHub Copilot`).
   - Do not add either trailer for negligible AI involvement.
 - **Strategy**: Prefer `git merge` over `git squash` unless squash is explicitly requested.
 - **Atomic Commits**:
