@@ -15,4 +15,8 @@
     "vm.swappiness" = 10;
     "fs.inotify.max_user_watches" = 524288;
   };
+  boot.tmp.cleanOnBoot = true;
+
+  zramSwap.enable = true;
+  services.earlyoom.enable = true;
 }
