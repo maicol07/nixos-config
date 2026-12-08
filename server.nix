@@ -14,4 +14,10 @@
       ./server/cockpit.nix
       ./server/auto-upgrade.nix
     ];
+
+  systemd.tmpfiles.settings."10-srv"."/srv".d = {
+    user = "root";
+    group = "wheel";
+    mode = "0775";
+  };
 }
