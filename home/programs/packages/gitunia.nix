@@ -43,7 +43,7 @@ stdenv.mkDerivation {
   ];
 
   runtimeDependencies = lib.optionals stdenv.hostPlatform.isLinux [
-    pkgs.openssl
+    (lib.getLib pkgs.openssl)
   ];
 
   installPhase = ''
