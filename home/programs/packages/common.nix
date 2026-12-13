@@ -18,6 +18,7 @@
   duf
   fresh-editor
   fx
+  (import ./gitunia.nix { inherit pkgs; })
   git-filter-repo
   grc
   httpie
