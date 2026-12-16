@@ -45,6 +45,7 @@ in the future.
 | `programs.lsd.settings` in `home/shell/fish.nix` | `~/.config/lsd/config.yaml` | `%APPDATA%/lsd/config.yaml` |
 | `home/AGENTS.md`, through `home/programs/packages/personal/ai.nix` | `~/.codex/AGENTS.md` | `%USERPROFILE%/.codex/AGENTS.md` |
 | The same `home/AGENTS.md` source | `~/.claude/CLAUDE.md` | `%USERPROFILE%/.claude/CLAUDE.md` |
+| The same `home/AGENTS.md` source | `~/.gemini/GEMINI.md` | `%USERPROFILE%/.gemini/GEMINI.md` |
 
 Git reuses `programs.git.iniContent` and the declarative includes already
 evaluated by Home Manager. Shared settings cover identities, public signing
@@ -69,10 +70,10 @@ not exported.
 
 AI instructions currently use `home/AGENTS.md` as their single source.
 `home/programs/packages/personal/ai.nix` installs that content as
-`~/.codex/AGENTS.md` and `~/.claude/CLAUDE.md` on personal WSL/macOS hosts.
-Both files are included in the Windows manifest and reuse those Home Manager
-sources without duplicating their content. Edit `home/AGENTS.md` once to update
-both applications on WSL/macOS and Windows.
+`~/.codex/AGENTS.md`, `~/.claude/CLAUDE.md` and `~/.gemini/GEMINI.md` on personal
+WSL/macOS hosts. All three files are included in the Windows manifest and reuse
+those Home Manager sources without duplicating their content. Edit
+`home/AGENTS.md` once to update all applications on WSL/macOS and Windows.
 
 No PowerShell profiles, Windows Terminal settings or other Windows-only
 dotfiles have been added. The Windows-specific differences are the Git

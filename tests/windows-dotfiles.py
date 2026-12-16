@@ -114,14 +114,14 @@ class DeploymentTests(unittest.TestCase):
             self.skipTest("WINDOWS_DOTFILES was not provided")
         bundle = Path(bundle_path)
         files = deploy.plan(bundle, self.roots)
-        self.assertEqual(len(files), 9)
+        self.assertEqual(len(files), 10)
         for file in files:
             self.assertNotIn(b"/nix/store/", file.content)
             self.assertNotIn(b"/mnt/c/", file.content)
             self.assertNotIn(b"PRIVATE KEY", file.content)
         deploy.apply(files)
         instructions = Path(os.environ["AI_INSTRUCTIONS"]).read_bytes()
-        for name in (".codex/AGENTS.md", ".claude/CLAUDE.md"):
+        for name in (".codex/AGENTS.md", ".claude/CLAUDE.md", ".gemini/GEMINI.md"):
             self.assertEqual((self.roots["userprofile"] / name).read_bytes(), instructions)
         timestamps = {file.target: file.target.stat().st_mtime_ns for file in files}
         deploy.apply(deploy.plan(bundle, self.roots))

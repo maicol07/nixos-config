@@ -46,6 +46,7 @@
       (shared "userprofile" ".aws/config" home.home.file.".aws/config".source)
       (shared "userprofile" ".codex/AGENTS.md" (builtins.path {path = home.home.file.".codex/AGENTS.md".source;}))
       (shared "userprofile" ".claude/CLAUDE.md" (builtins.path {path = home.home.file.".claude/CLAUDE.md".source;}))
+      (shared "userprofile" ".gemini/GEMINI.md" (builtins.path {path = home.home.file.".gemini/GEMINI.md".source;}))
     ]
     ++ map (include: shared "userprofile" include.name include.source) includes;
   entries = lib.imap0 (index: file: file // {source = "files/${toString index}";}) files;
