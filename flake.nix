@@ -51,8 +51,25 @@
 
         overlays = [
           nur.overlays.default
-          (_: prev: {
-            bun-node = prev.callPackage ./pkgs/bun-node {
+          (final: prev: {
+            # Expose nix-ld and libstdc++ to Bun's dlopen for prebuilt native addons (e.g. sharp).
+            bun =
+              if prev.stdenv.hostPlatform.isLinux then
+                prev.symlinkJoin {
+                  name = "bun-${prev.bun.version}";
+                  paths = [ prev.bun ];
+                  nativeBuildInputs = [ prev.makeBinaryWrapper ];
+                  postBuild = ''
+                    wrapProgram "$out/bin/bun" \
+                      --suffix LD_LIBRARY_PATH : "/run/current-system/sw/share/nix-ld/lib:${prev.lib.makeLibraryPath [ prev.stdenv.cc.cc.lib ]}"
+                    ln -sf bun "$out/bin/bunx"
+                  '';
+                  inherit (prev.bun) meta passthru;
+                }
+              else
+                prev.bun;
+
+            bun-node = final.callPackage ./pkgs/bun-node {
               src = bun-node;
             };
 
