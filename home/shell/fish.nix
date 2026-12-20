@@ -1,4 +1,4 @@
-{ pkgs, lib, isWsl ? false, ...}:
+{ pkgs, lib, inputs, isWsl ? false, ...}:
 let
   fullStarshipSettings = pkgs.lib.importTOML ./starship.toml;
   minimalStarshipSettings = fullStarshipSettings // {
@@ -67,14 +67,7 @@ in {
       plugins = [
         {
           name = "artisan-completion";
-          src = pkgs.fetchFromGitHub {
-            owner = "adriaanzon";
-            repo = "fish-artisan-completion";
-            rev = "8e8d726b3862fcb972abb652fb8c1a9fb9207a64";
-            # How to get:
-            # nix-shell -p nix-prefetch-git jq --run "nix hash convert sha256:\$(nix-prefetch-git --url https://github.com/adriaanzon/fish-artisan-completion --quiet --rev 8e8d726b3862fcb972abb652fb8c1a9fb9207a64 | jq -r '.sha256')"
-            sha256 = "sha256-+LKQVuWORJcyuL/YZ3B86hpbV4rbSkj41Y9qgwXZXu4=";
-          };
+          src = inputs.fish-artisan-completion;
         }
         {
           name = "autopair";
@@ -115,13 +108,7 @@ in {
         }
         {
           name = "sponge";
-          src = pkgs.fetchFromGitHub {
-            owner = "halostatue";
-            repo = "sponge";
-            tag = "v1.2.0";
-            # How to get: Next build will show the correct hash
-            sha256 = "sha256-3Qpt4guoxh9Ag61WasjCYlxSI0W0XG8uWYBertPB+Ck=";
-          };
+          src = inputs.fish-sponge;
         }
         {
           name = "you-should-use";

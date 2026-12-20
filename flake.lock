@@ -16,6 +16,38 @@
         "type": "github"
       }
     },
+    "fish-artisan-completion": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1637102757,
+        "narHash": "sha256-+LKQVuWORJcyuL/YZ3B86hpbV4rbSkj41Y9qgwXZXu4=",
+        "owner": "adriaanzon",
+        "repo": "fish-artisan-completion",
+        "rev": "8e8d726b3862fcb972abb652fb8c1a9fb9207a64",
+        "type": "github"
+      },
+      "original": {
+        "owner": "adriaanzon",
+        "repo": "fish-artisan-completion",
+        "type": "github"
+      }
+    },
+    "fish-sponge": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1783286345,
+        "narHash": "sha256-uPS41hqsvhLuYKML2KV8/c5mOUFEAB1Lb0XCiozGh94=",
+        "owner": "halostatue",
+        "repo": "sponge",
+        "rev": "285ae4539b36564b124af60372762efbc843c611",
+        "type": "github"
+      },
+      "original": {
+        "owner": "halostatue",
+        "repo": "sponge",
+        "type": "github"
+      }
+    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -242,6 +274,8 @@
     "root": {
       "inputs": {
         "bun-node": "bun-node",
+        "fish-artisan-completion": "fish-artisan-completion",
+        "fish-sponge": "fish-sponge",
         "home-manager": "home-manager",
         "lfk": "lfk",
         "nix-darwin": "nix-darwin",

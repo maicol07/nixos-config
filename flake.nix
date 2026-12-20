@@ -26,6 +26,16 @@
       flake = false;
     };
 
+    fish-artisan-completion = {
+      url = "github:adriaanzon/fish-artisan-completion";
+      flake = false;
+    };
+
+    fish-sponge = {
+      url = "github:halostatue/sponge";
+      flake = false;
+    };
+
   };
 
   outputs = inputs:
