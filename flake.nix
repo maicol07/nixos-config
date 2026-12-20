@@ -21,6 +21,11 @@
     nix-darwin.url = "github:LnL7/nix-darwin";
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
 
+    bun-node = {
+      url = "github:bethropolis/bun-node";
+      flake = false;
+    };
+
   };
 
   outputs = inputs:
@@ -37,6 +42,10 @@
         overlays = [
           nur.overlays.default
           (_: prev: {
+            bun-node = prev.callPackage ./pkgs/bun-node {
+              src = bun-node;
+            };
+
             # GCC 16 defaults to C++20, whose std::lerp conflicts with rxvt's helper.
             rxvt-unicode-unwrapped = prev.rxvt-unicode-unwrapped.overrideAttrs (_: {
               CXXFLAGS = "-O2 -std=gnu++17";

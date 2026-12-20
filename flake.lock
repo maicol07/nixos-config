@@ -1,5 +1,21 @@
 {
   "nodes": {
+    "bun-node": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1792166074,
+        "narHash": "sha256-ziaxr4MuNl3V5/uHqIHLYNkIffs4HgdIzMqp4BClMFo=",
+        "owner": "bethropolis",
+        "repo": "bun-node",
+        "rev": "d20e4010f6cf6665e9fe64b8f383739a384f12aa",
+        "type": "github"
+      },
+      "original": {
+        "owner": "bethropolis",
+        "repo": "bun-node",
+        "type": "github"
+      }
+    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -225,6 +241,7 @@
     },
     "root": {
       "inputs": {
+        "bun-node": "bun-node",
         "home-manager": "home-manager",
         "lfk": "lfk",
         "nix-darwin": "nix-darwin",

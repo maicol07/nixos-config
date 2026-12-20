@@ -22,6 +22,7 @@ in {
     ###### Programming languages ######
     uv
     bun
+    bun-node
 
     # PHP toolchain
     php85custom.out
