@@ -7,8 +7,8 @@
   htop
 
   ###### Utilities ######
-  antigravity-cli
-  claude-code
+  master.antigravity-cli
+  master.claude-code
   bc
   croc
   (import ./ctx.nix { inherit pkgs; })

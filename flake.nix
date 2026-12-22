@@ -4,6 +4,7 @@
   inputs = {
     # nixpkgs.url = "github:nixos/nixpkgs/nixos-24.11";
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    nixpkgs-master.url = "github:nixos/nixpkgs/master";
 
     home-manager.url = "github:nix-community/home-manager/master";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
@@ -40,18 +41,23 @@
 
   outputs = inputs:
     with inputs; let
-      nixpkgsWithOverlays = system: (import nixpkgs {
-        inherit system;
-
+      nixpkgsWithOverlays = system: let
         config = {
           allowUnfree = true;
           permittedInsecurePackages = [
           ];
         };
+        pkgsMaster = import nixpkgs-master {
+          inherit system config;
+        };
+      in (import nixpkgs {
+        inherit system config;
 
         overlays = [
           nur.overlays.default
           (final: prev: {
+            master = pkgsMaster;
+
             # Expose nix-ld and libstdc++ to Bun's dlopen for prebuilt native addons (e.g. sharp).
             bun =
               if prev.stdenv.hostPlatform.isLinux then
