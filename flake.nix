@@ -209,6 +209,7 @@
         export WINDOWS_DOTFILES=${self.packages.x86_64-linux.windows-dotfiles-maicol07-pc}
         export SYS_SCRIPTS=${./scripts}
         export AI_INSTRUCTIONS=${./home/AGENTS.md}
+        export AI_SKILLS=${./home/skills}
         python3 ${./tests/windows-dotfiles.py}
         touch "$out"
       '';

@@ -114,7 +114,9 @@ class DeploymentTests(unittest.TestCase):
             self.skipTest("WINDOWS_DOTFILES was not provided")
         bundle = Path(bundle_path)
         files = deploy.plan(bundle, self.roots)
-        self.assertEqual(len(files), 10)
+        skills = Path(os.environ["AI_SKILLS"])
+        skill_files = [path.relative_to(skills) for path in skills.rglob("*") if path.is_file()]
+        self.assertEqual(len(files), 10 + 2 * len(skill_files))
         for file in files:
             self.assertNotIn(b"/nix/store/", file.content)
             self.assertNotIn(b"/mnt/c/", file.content)
@@ -123,6 +125,9 @@ class DeploymentTests(unittest.TestCase):
         instructions = Path(os.environ["AI_INSTRUCTIONS"]).read_bytes()
         for name in (".codex/AGENTS.md", ".claude/CLAUDE.md", ".gemini/GEMINI.md"):
             self.assertEqual((self.roots["userprofile"] / name).read_bytes(), instructions)
+        for directory in (".agents/skills", ".claude/skills"):
+            for path in skill_files:
+                self.assertEqual((self.roots["userprofile"] / directory / path).read_bytes(), (skills / path).read_bytes())
         timestamps = {file.target: file.target.stat().st_mtime_ns for file in files}
         deploy.apply(deploy.plan(bundle, self.roots))
         self.assertEqual({target: target.stat().st_mtime_ns for target in timestamps}, timestamps)

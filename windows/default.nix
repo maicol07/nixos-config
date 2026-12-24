@@ -33,6 +33,16 @@
     })
     git.includes;
   shared = root: target: source: {inherit root target source;};
+  skills = ../home/skills;
+  skillFiles = lib.concatMap (file: let
+    target = lib.removePrefix "${toString skills}/" (toString file);
+    source = builtins.path {
+      path = file;
+      name = "skill-file";
+    };
+  in
+    map (directory: shared "userprofile" "${directory}/${target}" source) [".agents/skills" ".claude/skills"])
+  (lib.filesystem.listFilesRecursive skills);
   files =
     [
       (shared "userprofile" ".gitconfig" (pkgs.writeText "windows-gitconfig" (
@@ -48,6 +58,7 @@
       (shared "userprofile" ".claude/CLAUDE.md" (builtins.path {path = home.home.file.".claude/CLAUDE.md".source;}))
       (shared "userprofile" ".gemini/GEMINI.md" (builtins.path {path = home.home.file.".gemini/GEMINI.md".source;}))
     ]
+    ++ skillFiles
     ++ map (include: shared "userprofile" include.name include.source) includes;
   entries = lib.imap0 (index: file: file // {source = "files/${toString index}";}) files;
 in
