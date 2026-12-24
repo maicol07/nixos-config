@@ -132,12 +132,11 @@ class DeploymentTests(unittest.TestCase):
         name = subprocess.check_output(arguments + ["--get", "user.name"], text=True).strip()
         self.assertEqual(name, "Maicol Battistini")
         email = subprocess.check_output(arguments + ["--list"], text=True)
-        self.assertIn("gpg.ssh.program=op-ssh-sign.exe", email)
+        self.assertRegex(email, r"(?m)^gpg\.ssh\.program=C:/.+/op-ssh-sign\.exe$")
         self.assertIn("filter.lfs.process=git-lfs filter-process", email)
-        repository = self.directory / "repository"
+        repository = self.directory / "Projects/Trust-IT/repository"
         subprocess.run(["git", "init", "--quiet", str(repository)], check=True)
-        subprocess.run(["git", "-C", str(repository), "remote", "add", "origin", "git@gitlab.trust-itservices.com:team/project.git"], check=True)
-        environment = os.environ | {"GIT_CONFIG_GLOBAL": str(config), "GIT_CONFIG_NOSYSTEM": "1"}
+        environment = os.environ | {"HOME": str(self.directory), "GIT_CONFIG_GLOBAL": str(config), "GIT_CONFIG_NOSYSTEM": "1"}
         result = subprocess.check_output(["git", "-C", str(repository), "config", "user.email"], env=environment, text=True)
         self.assertEqual(result.strip(), "m.battistini@trust-itservices.com")
 
