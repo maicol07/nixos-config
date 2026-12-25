@@ -13,10 +13,6 @@ if string match -riq "microsoft" (uname -r)
     end
 end
 
-function fish_right_prompt
-    rpoc_time
-end
-
 # Activate the environment of a site (sail, artisan, ...) when entering its directory
 if type -q sitekit; and test -d ~/Projects
     sitekit shell:hook fish --path=$HOME/Projects | source
