@@ -42,5 +42,5 @@ if type -q kubectl
 end
 
 if type -q ctx
-    ctx shell-hook fish | source
+    ctx shell-hook --shell fish | source
 end
