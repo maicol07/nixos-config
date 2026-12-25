@@ -1,7 +1,7 @@
 _: {
   system.autoUpgrade = {
     enable = true;
-    flake = "path:/etc/nixos";
+    flake = "github:maicol07/nixos-config";
     allowReboot = false;
     dates = "daily";
   };
