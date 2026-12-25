@@ -1,4 +1,4 @@
-{ pkgs, hostname, username, lib, ... }: {
+{ hostname, ... }: {
   imports =
     (if builtins.pathExists ./hardware/${hostname}/hardware-configuration.nix then
       [ ./hardware/${hostname}/hardware-configuration.nix ]

@@ -1,4 +1,4 @@
-{ hostname, username, lib, ... }: {
+{ hostname, username, ... }: {
   networking = {
     hostName = hostname;
     networkmanager.enable = true;

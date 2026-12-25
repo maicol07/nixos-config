@@ -1,4 +1,4 @@
-{ ... }: {
+_: {
   system.autoUpgrade = {
     enable = true;
     flake = "path:/etc/nixos";

@@ -1,4 +1,4 @@
-{ hostname, username, pkgs, isServer ? false, isDarwin ? false, ... }: {
+{ username, isServer ? false, isDarwin ? false, ... }: {
   imports =
     [
       ./packages.nix

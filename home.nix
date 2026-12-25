@@ -1,6 +1,4 @@
 {
-  pkgs,
-  lib,
   username,
   nix-index-database,
   isDarwin ? false,

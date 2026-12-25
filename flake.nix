@@ -50,7 +50,7 @@
         pkgsMaster = import nixpkgs-master {
           inherit system config;
         };
-      in (import nixpkgs {
+      in import nixpkgs {
         inherit system config;
 
         overlays = [
@@ -99,7 +99,7 @@
             });
           })
         ];
-      });
+      };
 
       configurationDefaults = args: {
         home-manager.useGlobalPkgs = true;
@@ -111,9 +111,6 @@
 
       argDefaults = {
         inherit inputs self nix-index-database lfk;
-        channels = {
-          inherit nixpkgs /* nixpkgs-unstable */;
-        };
       };
 
       mkNixosConfiguration = {

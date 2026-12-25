@@ -1,4 +1,4 @@
-{ pkgs, ... }: {
+_: {
   # Manage macOS packages via Homebrew
   homebrew = {
     enable = true;
