@@ -1,25 +1,4 @@
 TARGET_CMD="__TARGET_CMD__"
-WRAPPER_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-
-strip_path_entry() {
-    local entry_to_remove="$1"
-    local original_path="$2"
-    local filtered_path=""
-    local path_entry
-    local IFS=':'
-
-    for path_entry in $original_path; do
-        if [ -n "$path_entry" ] && [ "$path_entry" != "$entry_to_remove" ]; then
-            if [ -n "$filtered_path" ]; then
-                filtered_path="$filtered_path:$path_entry"
-            else
-                filtered_path="$path_entry"
-            fi
-        fi
-    done
-
-    printf '%s' "$filtered_path"
-}
 
 find_project_root() {
     local dir
