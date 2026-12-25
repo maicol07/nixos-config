@@ -59,6 +59,7 @@
   ];
   
   programs.nix-ld.enable = true;
+  programs.nix-ld.libraries = [ pkgs.icu ];
   environment.variables = {
     NIX_LD_LIBRARY_PATH = lib.mkForce "/run/current-system/sw/share/nix-ld/lib:/usr/lib/wsl/lib";
     # Needed by external prebuilt binaries (e.g. JetBrains ACP's agy_acp_server.par) whose
