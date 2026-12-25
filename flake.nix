@@ -17,8 +17,6 @@
     nix-index-database.url = "github:Mic92/nix-index-database";
     nix-index-database.inputs.nixpkgs.follows = "nixpkgs";
   
-    lfk.url = "github:janosmiko/lfk";
-
     nix-darwin.url = "github:LnL7/nix-darwin";
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
 
@@ -110,7 +108,7 @@
       };
 
       argDefaults = {
-        inherit inputs self nix-index-database lfk;
+        inherit inputs self nix-index-database;
       };
 
       mkNixosConfiguration = {
