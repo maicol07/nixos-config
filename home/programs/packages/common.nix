@@ -12,6 +12,7 @@
   bc
   croc
   (import ./ctx.nix { inherit pkgs; })
+  diskbloom
   doggo
   dos2unix
   dust
