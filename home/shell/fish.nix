@@ -41,7 +41,7 @@ in {
     starship = {
       enable = true;
       enableInteractive = false;
-      settings = pkgs.lib.importTOML ./starship.toml;
+      settings = fullStarshipSettings;
     };
 
     fish = {

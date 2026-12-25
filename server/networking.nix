@@ -1,6 +1,5 @@
-{ hostname, username, ... }: {
+{ username, ... }: {
   networking = {
-    hostName = hostname;
     networkmanager.enable = true;
     interfaces.enp0s25.wakeOnLan.enable = true;
     firewall.enable = false;

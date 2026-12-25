@@ -11,7 +11,6 @@
 
   # Enable shell environments
   programs.zsh.enable = true;
-  programs.fish.enable = true;
   environment.shells = [ pkgs.fish ];
 
   environment.systemPath = [ "/opt/homebrew/bin" ];
