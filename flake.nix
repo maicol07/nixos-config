@@ -209,6 +209,11 @@
         touch "$out"
       '';
 
+      checks.x86_64-linux.node-wrapper = nixpkgs.legacyPackages.x86_64-linux.runCommand "node-wrapper-tests" {} ''
+        bash ${./tests/node-wrapper.sh} ${./home/programs/packages/personal/node-wrapper.sh}
+        touch "$out"
+      '';
+
       nixosConfigurations = {
         maicol07-pc = mkWslConfig "maicol07-pc";
 

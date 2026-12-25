@@ -32,7 +32,7 @@ for arg in "$@"; do
     # Se l'argomento è un percorso assoluto esistente e NON è in LOCAL_ROOT
     # (es. tools dell'IDE come PhpStorm o language servers in /mnt/c/...),
     # evitiamo di usare Docker poichè il file non sarebbe accessibile.
-    if [[ "$arg" == /* ]] && { [ -e "$arg" ] || [ -L "$arg" ]; } && [[ "$arg" != "$LOCAL_ROOT"* ]]; then
+    if [[ "$arg" == /* ]] && { [ -e "$arg" ] || [ -L "$arg" ]; } && [[ "$arg/" != "${LOCAL_ROOT%/}/"* ]]; then
         SKIP_DOCKER=1
         break
     fi
