@@ -31,6 +31,7 @@
   tlrc
   tree
   unzip
+  wakatime-cli
   wget
   zip
   xcp
